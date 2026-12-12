@@ -1,6 +1,7 @@
 import Link from "next/link";
 import students from "@/data/students.json";
 import teachers from "@/data/teachers.json";
+import PeopleDirectoryClient from "@/components/PeopleDirectoryClient";
 import type { Student, Teacher, Person } from "@/Types";
 
 export default function PeoplePage() {
@@ -12,9 +13,11 @@ export default function PeoplePage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">People Directory</h1>
+          <h1 className="text-2xl font-bold text-slate-900">
+            People Directory
+          </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Click a student or teacher to view their details.
+            Search or filter students and teachers, then open a profile.
           </p>
         </div>
         <Link
@@ -25,24 +28,7 @@ export default function PeoplePage() {
         </Link>
       </div>
 
-      <ul className="divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
-        {people.map((person) => (
-          <li key={person.id} className="flex items-center justify-between p-4">
-            <div>
-              <Link
-                href={`/people/${person.id}`}
-                className="font-medium text-slate-900 hover:underline"
-              >
-                {person.fullName}
-              </Link>
-              <p className="text-sm text-slate-500">{person.email}</p>
-            </div>
-            <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium capitalize text-slate-700">
-              {person.role}
-            </span>
-          </li>
-        ))}
-      </ul>
+      <PeopleDirectoryClient people={people} />
     </div>
   );
 }
