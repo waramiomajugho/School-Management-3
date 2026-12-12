@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import students from "@/data/students.json";
 import teachers from "@/data/teachers.json";
 import type { Student, Teacher, Person } from "@/Types";
@@ -17,17 +18,7 @@ export default async function PersonDetailPage({ params }: PersonDetailPageProps
   const person = people.find((item) => item.id === id);
 
   if (!person) {
-    return (
-      <div className="space-y-4 rounded-lg border border-slate-200 bg-white p-6">
-        <h1 className="text-xl font-bold text-slate-900">Person Not Found</h1>
-        <p className="text-sm text-slate-600">
-          No student or teacher matched ID &ldquo;{id}&rdquo;.
-        </p>
-        <Link href="/people" className="inline-block text-sm font-medium text-slate-900 underline">
-          Back to People Directory
-        </Link>
-      </div>
-    );
+    notFound();
   }
 
   return (
