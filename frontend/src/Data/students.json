@@ -1,0 +1,18 @@
+[
+  {
+    "id": "stu-1",
+    "fullName": "Amaka Obi",
+    "email": "amaka.obi@school.edu",
+    "role": "student",
+    "gradeLevel": "Grade 10",
+    "enrolledCourseIds": ["crs-101", "crs-102"]
+  },
+  {
+    "id": "stu-2",
+    "fullName": "Tunde Adeyemi",
+    "email": "tunde.adeyemi@school.edu",
+    "role": "student",
+    "gradeLevel": "Grade 11",
+    "enrolledCourseIds": ["crs-101"]
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "tch-1",
+    "fullName": "Mrs. Ngozi Eze",
+    "email": "ngozi.eze@school.edu",
+    "role": "teacher",
+    "department": "Mathematics",
+    "assignedCourseIds": ["crs-101"]
+  },
+  {
+    "id": "tch-2",
+    "fullName": "Mr. David Okafor",
+    "email": "david.okafor@school.edu",
+    "role": "teacher",
+    "department": "Computer Science",
+    "assignedCourseIds": ["crs-102"]
+  }
+]

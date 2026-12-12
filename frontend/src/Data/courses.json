@@ -1,0 +1,16 @@
+[
+  {
+    "id": "crs-101",
+    "code": "MTH101",
+    "title": "Algebra & Geometry",
+    "teacherId": "tch-1",
+    "credits": 4
+  },
+  {
+    "id": "crs-102",
+    "code": "CSC102",
+    "title": "Introduction to Programming",
+    "teacherId": "tch-2",
+    "credits": 3
+  }
+]
