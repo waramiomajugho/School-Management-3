@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import type { Person } from "@/Types";
+import type { Person } from "@/types";
 
 interface PeopleDirectoryClientProps {
   people: Person[];

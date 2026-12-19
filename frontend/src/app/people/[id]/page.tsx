@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import students from "@/data/students.json";
 import teachers from "@/data/teachers.json";
-import type { Student, Teacher, Person } from "@/Types";
+import type { Student, Teacher, Person } from "@/types";
 
 interface PersonDetailPageProps {
   params: Promise<{ id: string }>;

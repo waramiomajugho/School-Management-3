@@ -2,7 +2,7 @@ import Link from "next/link";
 import students from "@/data/students.json";
 import teachers from "@/data/teachers.json";
 import courses from "@/data/courses.json";
-import type { Student, Teacher, Course } from "@/Types";
+import type { Student, Teacher, Course } from "@/types";
 
 export default function HomePage() {
   const typedStudents = students as Student[];

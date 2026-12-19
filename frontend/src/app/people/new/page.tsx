@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Role } from "@/Types";
+import type { Role } from "@/types";
 
 export default function NewPersonPage() {
   const [role, setRole] = useState<Role>("student");

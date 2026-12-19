@@ -2,7 +2,7 @@ import Link from "next/link";
 import students from "@/data/students.json";
 import teachers from "@/data/teachers.json";
 import PeopleDirectoryClient from "@/components/PeopleDirectoryClient";
-import type { Student, Teacher, Person } from "@/Types";
+import type { Student, Teacher, Person } from "@/types";
 
 export default function PeoplePage() {
   const typedStudents = students as Student[];

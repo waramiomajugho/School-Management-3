@@ -1,6 +1,6 @@
 import courses from "@/data/courses.json";
 import teachers from "@/data/teachers.json";
-import type { Course, Teacher } from "@/Types";
+import type { Course, Teacher } from "@/types";
 
 export default function CoursesPage() {
   const typedCourses = courses as Course[];
