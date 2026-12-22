@@ -1,6 +1,4 @@
-﻿
-
-using Microsoft.Extensions.Configuration;
+﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using School.Application.Interfaces;
 using School.Application.Services;
@@ -13,39 +11,51 @@ class Program
         var configuration = new ConfigurationBuilder()
             .SetBasePath(AppContext.BaseDirectory)
             .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
-            .Build(); 
+            .Build();
 
         var services = new ServiceCollection();
 
         services.Configure<StorageSettings>(configuration.GetSection("StorageSettings"));
 
-        
-        services.AddScoped<IStudentRepository, FileStudentRepository>();
+        var dataDir = configuration["StorageSettings:DataDirectory"] ?? "data";
+        var provider = configuration["StorageSettings:Provider"] ?? "Json";
+        var useCsv = provider.Equals("Csv", StringComparison.OrdinalIgnoreCase);
+
+        if (useCsv)
+        {
+            var csvPath = Path.Combine(dataDir, "students.csv");
+            services.AddScoped<IStudentRepository>(_ => new CsvStudentRepository(csvPath));
+        }
+        else
+        {
+            services.AddScoped<IStudentRepository, FileStudentRepository>();
+        }
+
         services.AddScoped<ITeacherRepository, FileTeacherRepository>();
         services.AddScoped<ICourseRepository, FileCourseRepository>();
         services.AddScoped<SchoolService>();
 
         var serviceProvider = services.BuildServiceProvider();
-
-        
         var schoolService = serviceProvider.GetRequiredService<SchoolService>();
 
-        
-        schoolService.RegisterNewStudent("Alice Smith", "alice@school.com");
-        
-        
-        try 
+        var studentResult = schoolService.RegisterNewStudent("Alice Smith", "alice@school.com");
+        if (!studentResult.IsSuccess)
         {
-            schoolService.HireTeacher("Dr. Alan Turing", "Computer Science", true);
-        }
-        catch (InvalidOperationException ex)
-        {
-            Console.WriteLine($"Notice: {ex.Message}");
+            Console.WriteLine($"Error registering student: {studentResult.Error}");
         }
 
-        schoolService.CreateCourse("Software Architecture", 25);
+        var hireResult = schoolService.HireTeacher("Dr. Alan Turing", "Computer Science", true);
+        if (!hireResult.IsSuccess)
+        {
+            Console.WriteLine($"Notice: {hireResult.Error}");
+        }
 
-       
+        var courseResult = schoolService.CreateCourse("Software Architecture", 25);
+        if (!courseResult.IsSuccess)
+        {
+            Console.WriteLine($"Error creating course: {courseResult.Error}");
+        }
+
         Console.WriteLine("\nRegistered Students:");
         foreach (var student in schoolService.ListStudents())
         {

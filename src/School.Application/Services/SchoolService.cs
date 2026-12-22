@@ -9,10 +9,9 @@ public class SchoolService
   private readonly ITeacherRepository _teacherRepository;
   private readonly ICourseRepository _courseRepository;
 
-  
   public SchoolService(
-      IStudentRepository studentRepository, 
-      ITeacherRepository teacherRepository, 
+      IStudentRepository studentRepository,
+      ITeacherRepository teacherRepository,
       ICourseRepository courseRepository)
   {
     _studentRepository = studentRepository;
@@ -20,16 +19,22 @@ public class SchoolService
     _courseRepository = courseRepository;
   }
 
-  
-
-  public void RegisterNewStudent(string name, string email)
+  public Result<Student> RegisterNewStudent(string name, string email)
   {
+    if (string.IsNullOrWhiteSpace(name))
+      return Result<Student>.Fail("Student name is required.");
+
+    if (string.IsNullOrWhiteSpace(email))
+      return Result<Student>.Fail("Student email is required.");
+
     var student = new Student
     {
       Name = name,
       Email = email
     };
+
     _studentRepository.AddStudent(student);
+    return Result<Student>.Ok(student);
   }
 
   public IEnumerable<Student> GetAllStudents()
@@ -42,41 +47,59 @@ public class SchoolService
     return _studentRepository.GetAllStudents();
   }
 
-  public Student? GetStudentById(Guid id)
+  public Result<Student> GetStudentById(Guid id)
   {
-    return _studentRepository.GetStudentById(id);
+    var student = _studentRepository.GetStudentById(id);
+    if (student is null)
+      return Result<Student>.Fail($"Student '{id}' was not found.");
+
+    return Result<Student>.Ok(student);
   }
 
-  public void AddStudent(Student student)
+  public Result AddStudent(Student student)
   {
+    if (student is null)
+      return Result.Fail("Student cannot be null.");
+
     _studentRepository.AddStudent(student);
+    return Result.Ok();
   }
 
-  public void UpdateStudent(Student student)
+  public Result UpdateStudent(Student student)
   {
+    if (student is null)
+      return Result.Fail("Student cannot be null.");
+
     _studentRepository.UpdateStudent(student);
+    return Result.Ok();
   }
 
-  public void DeleteStudent(Guid id)
+  public Result DeleteStudent(Guid id)
   {
+    var existing = _studentRepository.GetStudentById(id);
+    if (existing is null)
+      return Result.Fail($"Student '{id}' was not found.");
+
     _studentRepository.DeleteStudent(id);
+    return Result.Ok();
   }
 
-  
-
-  public void HireTeacher(string name, string department, bool isDepartmentHead)
+  public Result<Teacher> HireTeacher(string name, string department, bool isDepartmentHead)
   {
-    
+    if (string.IsNullOrWhiteSpace(name))
+      return Result<Teacher>.Fail("Teacher name is required.");
+
+    if (string.IsNullOrWhiteSpace(department))
+      return Result<Teacher>.Fail("Department is required.");
+
     if (isDepartmentHead)
     {
       var existingTeachers = _teacherRepository.GetAll();
-      var departmentHasHead = existingTeachers.Any(t => 
+      var departmentHasHead = existingTeachers.Any(t =>
           t.Department.Equals(department, StringComparison.OrdinalIgnoreCase) && t.IsDepartmentHead);
 
       if (departmentHasHead)
-      {
-        throw new InvalidOperationException($"Department '{department}' already has an assigned department head!");
-      }
+        return Result<Teacher>.Fail($"Department '{department}' already has an assigned department head.");
     }
 
     var teacher = new Teacher
@@ -87,6 +110,7 @@ public class SchoolService
     };
 
     _teacherRepository.Add(teacher);
+    return Result<Teacher>.Ok(teacher);
   }
 
   public IEnumerable<Teacher> GetAllTeachers()
@@ -94,13 +118,13 @@ public class SchoolService
     return _teacherRepository.GetAll();
   }
 
-  public void CreateCourse(string title, int maxCapacity)
+  public Result<Course> CreateCourse(string title, int maxCapacity)
   {
-    
+    if (string.IsNullOrWhiteSpace(title))
+      return Result<Course>.Fail("Course title is required.");
+
     if (maxCapacity <= 0)
-    {
-      throw new ArgumentException("Course max capacity must be greater than zero.");
-    }
+      return Result<Course>.Fail("Course max capacity must be greater than zero.");
 
     var course = new Course
     {
@@ -109,11 +133,11 @@ public class SchoolService
     };
 
     _courseRepository.AddCourse(course);
+    return Result<Course>.Ok(course);
   }
 
   public IEnumerable<Course> GetAllCourses()
   {
     return _courseRepository.GetAll();
   }
-
 }
